@@ -1,16 +1,21 @@
-from logic import add_reminder, start_reminder_checker
+from logic import start_reminder_system, add_reminder
 import time
 
-# Start background reminder checker
-start_reminder_checker()
+# ----------------------------
+# Start the reminder system
+print("🔹 Backend + Medicine Reminder System Running 🔹")
+start_reminder_system()
 
-print("🔹 Backend + Reminder System Running 🔹")
+# ----------------------------
+# Example: Add dynamic reminders if needed
+# You can comment out or modify these lines
+add_reminder("Take Vitamin D", "18:30")
+add_reminder("Take Medicine C", "19:00")
 
-# Example reminders
-add_reminder("Take Vitamin C", "2026-03-30 15:30")
-add_reminder("Medicine A", "2026-03-30 16:00")
-add_reminder("Doctor Appointment", "2026-03-30 17:00")
-
-# Keep script running so background thread works
-while True:
-    time.sleep(60)
+# ----------------------------
+# Keep the backend running
+try:
+    while True:
+        time.sleep(1)  # Keeps the program alive
+except KeyboardInterrupt:
+    print("\n🛑 Reminder System Stopped by User")
